@@ -1,0 +1,29 @@
+import numpy as np
+
+heart_rate = np.array([72, 74, 73, 75, 78, 80, 79, 82, 85, 84,
+                       83, 86, 88, 87, 90, 92, 91, 94, 93, 96])
+
+print("Heart rate data:", heart_rate)
+print("Shape:", heart_rate.shape)
+print("Size:", heart_rate.size)
+print("-" * 40)
+
+early = heart_rate[:10]
+late = heart_rate[10:]
+
+print("First 10 readings:", early)
+print("Last 10 readings:", late)
+
+start_avg = np.mean(early)
+end_avg = np.mean(late)
+
+print(f"\nStart average: {start_avg:.2f}")
+print(f"End average: {end_avg:.2f}")
+
+difference = end_avg - start_avg
+print(f"\nDifference: {difference:.2f}")
+
+if difference > 5:
+    print("Result: Noticeable change detected")
+else:
+    print("Result: Pattern looks stable")
